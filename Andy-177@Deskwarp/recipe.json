@@ -9,6 +9,7 @@
     "unpack":[
         {"url":"https://v6.gh-proxy.org/https://github.com/Andy-177/devkit-recipes-repo/raw/refs/heads/main/Andy-177%25msys2-init/msys2-init-2026-10-28.zip","system":"win_amd64","extract":true}
     ],
+    "expression":["run"],
     "jobs":{
         "build-windows":{
             "system":"win_amd64",
@@ -23,7 +24,7 @@
                 "build":{
                     "run":[
                         ["buildsh.bat -c \"cd $(pwd)/workspace/Deskwarp && bash ./build.sh\""],
-                        ["buildsh.bat -c \"cp -r $(pwd)/workspace/Deskwarp/build ../Deskwarp\""]
+                        ["buildsh.bat -c \"cp -r $(pwd)/workspace/Deskwarp/build ../../Deskwarp\""]
                     ]
                 }
             }
