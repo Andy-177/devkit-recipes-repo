@@ -1,0 +1,46 @@
+{
+    "clone":{
+        "repo":"https://v6.gh-proxy.org/https://github.com/myoozy/tawami-mod.git",
+        "depth":1
+    },
+    "download":[
+        {"url":"https://v6.gh-proxy.org/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/PortableGit-2.56.1-64-bit.7z.exe","system":"win_amd64"}
+    ],
+    "unpack":[
+        {"url":"https://v6.gh-proxy.org/https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip","system":"win_amd64","extract":true}
+    ],
+    "expression":["env","run"],
+    "env":[
+        {"key":"PATH","value":"C:\\Windows;C:\\Windows\\system32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;?!{{get_workdir_path()}}\\jdk-21.0.13.1+2\\bin;?!{{get_workdir_path()}}\\PortableGit\\cmd","system":"win_amd64"},
+        {"key":"JAVA_HOME","value":"?!{{get_workdir_path()}}\\jdk-21.0.13.1+2","system":"win_amd64"}
+    ],
+    "jobs":{
+        "build-windows":{
+            "system":"win_amd64",
+            "steps":{
+                "init":{
+                    "run":[
+                        ["PortableGit-2.56.1-64-bit.7z.exe"],
+                        ["echo 接下来会执行powershell脚本来进行镜像源替换，这步可能会触发安全软件警告，如果安全软件尝试拦截此操作请点击允许"],
+                        ["echo Next, a PowerShell script will run to replace the image source. This step might trigger security software warnings, so if your security software tries to block it, please click Allow."],
+                        ["echo."],
+                        ["echo 如果你同意按任意键继续，不同意请关闭终端退出"],
+                        ["echo Press any key to continue if you agree, or close the terminal to exit if you don't."],
+                        ["pause"],
+                        ["set GRADLE_PROPS_PATH=?!{{get_workdir_path()}}\\workspace\\gradle\\wrapper\\gradle-wrapper.properties && powershell $p=$env:GRADLE_PROPS_PATH;while($true){$a=Read-Host '你在中国吗(Are you in China?) [Y/N]';if($a -match '^[Yy]$'){$c=[IO.File]::ReadAllText($p);$c=$c -replace 'distributionUrl=.*','distributionUrl=https://mirrors.cloud.tencent.com/gradle/gradle-9.5.0-bin.zip';[IO.File]::WriteAllText($p,$c);Write-Host '已切换到镜像源(Has been switched to a mirror source)';break}elseif($a -match '^[Nn]$'){Write-Host '不替换(Not replaced)';break}else{Write-Host '输入错误，请输入 Y 或 N (Input error, please enter Y or N)' -ForegroundColor Red}}"]
+                    ]
+                },
+                "build":{
+                    "run":[
+                        ["cd workspace && echo %PATH% && echo %JAVA_HOME% && gradlew.bat"],
+                        ["robocopy ?!{{get_workdir_path()}}\\workspace\\build\\libs ?!{{get_recipe_path()}} authlib-injector-snapshot.dirty.jar & exit /b 0"],
+                        ["echo 构建完成，接下来将清理进程，这会执行powershell指令，请让安全软件放行此操作，如果你不想放行请立刻关闭终端，否则按任意键继续"],
+                        ["echo Build complete. Next, the cleanup process will run, which will execute a PowerShell command. Please allow your security software to let this operation through. If you don't want to allow it, please close the terminal immediately, otherwise press any key to continue."],
+                        ["pause"],
+                        ["powershell -EncodedCommand RwBlAHQALQBQAHIAbwBjAGUAcwBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAkAF8ALgBQAGEAdABoACAALQBlAHEAIAAnAEgAOgBcAGIAdQBpAGwAZABlAHIAXAB5AHUAcwBoAGkAagBpAG4AaAB1AG4AQABhAHUAdABoAGwAaQBiAC0AaQBuAGoAZQBjAHQAbwByAFwALgBkAGUAdgBrAGkAdABcAGoAZABrAC0AMQA3AC4AMAAuADIAMQArADkAXABiAGkAbgBcAGoAYQB2AGEALgBlAHgAZQAnAH0AIAB8ACAAUwB0AG8AcAAtAFAAcgBvAGMAZQBzAHMAIAAtAEYAbwByAGMAZQA="]
+                    ]
+                }
+            }
+        }
+    }
+}
