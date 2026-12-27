@@ -3,15 +3,12 @@
         "repo":"https://v6.gh-proxy.org/https://github.com/myoozy/tawami-mod.git",
         "depth":1
     },
-    "download":[
-        {"url":"https://v6.gh-proxy.org/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/PortableGit-2.56.1-64-bit.7z.exe","system":"win_amd64"}
-    ],
     "unpack":[
-        {"url":"https://v6.gh-proxy.org/https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip","system":"win_amd64","extract":true}
+        {"url":"https://mirror.lzu.edu.cn/adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip","system":"win_amd64","extract":true}
     ],
     "expression":["env","run"],
     "env":[
-        {"key":"PATH","value":"C:\\Windows;C:\\Windows\\system32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;?!{{get_workdir_path()}}\\jdk-21.0.13.1+2\\bin;?!{{get_workdir_path()}}\\PortableGit\\cmd","system":"win_amd64"},
+        {"key":"PATH","value":"C:\\Windows;C:\\Windows\\system32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;?!{{get_workdir_path()}}\\jdk-21.0.13.1+2\\bin","system":"win_amd64"},
         {"key":"JAVA_HOME","value":"?!{{get_workdir_path()}}\\jdk-21.0.13.1+2","system":"win_amd64"}
     ],
     "jobs":{
@@ -20,7 +17,6 @@
             "steps":{
                 "init":{
                     "run":[
-                        ["PortableGit-2.56.1-64-bit.7z.exe"],
                         ["echo 接下来会执行powershell脚本来进行镜像源替换，这步可能会触发安全软件警告，如果安全软件尝试拦截此操作请点击允许"],
                         ["echo Next, a PowerShell script will run to replace the image source. This step might trigger security software warnings, so if your security software tries to block it, please click Allow."],
                         ["echo."],
