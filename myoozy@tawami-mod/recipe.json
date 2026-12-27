@@ -28,8 +28,8 @@
                 },
                 "build":{
                     "run":[
-                        ["cd workspace && echo %PATH% && echo %JAVA_HOME% && gradlew.bat"],
-                        ["robocopy ?!{{get_workdir_path()}}\\workspace\\build\\libs ?!{{get_recipe_path()}} authlib-injector-snapshot.dirty.jar & exit /b 0"],
+                        ["cd workspace && echo %PATH% && echo %JAVA_HOME% && gradlew.bat build"],
+                        ["robocopy ?!{{get_workdir_path()}}\\workspace\\minecraft\\mc-1.21\\fabric\\build\\libs ?!{{get_recipe_path()}} tawami-fabric-mc1.21-0.3.1.jar & exit /b 0"],
                         ["echo 构建完成，接下来将清理进程，这会执行powershell指令，请让安全软件放行此操作，如果你不想放行请立刻关闭终端，否则按任意键继续"],
                         ["echo Build complete. Next, the cleanup process will run, which will execute a PowerShell command. Please allow your security software to let this operation through. If you don't want to allow it, please close the terminal immediately, otherwise press any key to continue."],
                         ["pause"],
